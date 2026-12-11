@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>現実世界でステータス鑑定してみた件</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景画像と入力欄を同じ大きさの画面に重ねる -->
+    <main id="game">
+        <section id="inputPage" aria-label="ステータス登録書">
+            <form id="statusForm" novalidate>
+                <!-- 年齢 -->
+                <div class="form-row row-1">
+                    <div class="item-name">年齢</div>
+                    <div class="fields">
+                        <input id="age" type="number" min="20" max="100" step="1" aria-label="年齢"> <span>歳</span>
+                    </div>
+                </div>
+
+                <!-- 性別 -->
+                <div class="form-row row-2">
+                    <div class="item-name">性別</div>
+                    <div class="fields">
+                        <label><input type="radio" name="gender" value="male">男性</label>
+                        <label><input type="radio" name="gender" value="female">女性</label>
+                    </div>
+                </div>
+
+                <!-- 年収 -->
+                <div class="form-row row-3">
+                    <div class="item-name">年収</div>
+                    <div class="fields">
+                        <input id="income" type="number" min="0" step="any" aria-label="年収"> <span>万円</span>
+                    </div>
+                </div>
+
+                <!-- 金融資産保有額 -->
+                <div class="form-row row-4">
+                    <div class="item-name">金融資産保有額</div>
+                    <div class="fields">
+                        <input id="assets" type="number" min="0" step="any" aria-label="金融資産保有額"> <span>万円</span>
+                    </div>
+                </div>
+
+                <!-- 株式投資経験 -->
+                <div class="form-row row-5">
+                    <div class="item-name">株式投資経験</div>
+                    <div class="fields">
+                        <label><input type="radio" name="investment" value="yes">あり</label>
+                        <label><input type="radio" name="investment" value="no">なし</label>
+                    </div>
+                </div>
+
+                <!-- 最終学歴 -->
+                <div class="form-row row-6">
+                    <div class="item-name">最終学歴</div>
+                    <div class="fields education">
+                        <label><input type="radio" name="education" value="0">中卒</label>
+                        <label><input type="radio" name="education" value="5">高卒</label>
+                        <label><input type="radio" name="education" value="7">専門短大</label>
+                        <label><input type="radio" name="education" value="9">大卒</label>
+                        <label><input type="radio" name="education" value="10">院卒</label>
+                    </div>
+                </div>
+
+                <!-- 婚姻状況 -->
+                <div class="form-row row-7">
+                    <div class="item-name">婚姻状況</div>
+                    <div class="fields">
+                        <label><input type="radio" name="marriage" value="married">既婚</label>
+                        <label><input type="radio" name="marriage" value="single">単身</label>
+                    </div>
+                </div>
+
+                <!-- 入力エラーはここに表示する -->
+                <p id="error" role="alert"></p>
+                <button id="judge" class="game-button" type="submit">鑑定する</button>
+            </form>
+        </section>
+
+        <!-- 鑑定結果の背景はランクによって変更する -->
+        <section id="resultPage" aria-label="鑑定結果" hidden>
+            <img id="resultImage" src="img/g.png" alt="鑑定結果">
+            <div class="result-row result-1">
+                <span>年収</span>
+                <div class="bar-frame"><div class="bar" id="incomeBar"></div></div>
+            </div>
+            <div class="result-row result-2">
+                <span>金融資産</span>
+                <div class="bar-frame"><div class="bar" id="assetsBar"></div></div>
+            </div>
+            <div class="result-row result-3">
+                <span>株式投資経験</span>
+                <div class="bar-frame"><div class="bar" id="investmentBar"></div></div>
+            </div>
+            <div class="result-row result-4">
+                <span>最終学歴</span>
+                <div class="bar-frame"><div class="bar" id="educationBar"></div></div>
+            </div>
+            <div class="result-row result-5">
+                <span>婚姻状況</span>
+                <div class="bar-frame"><div class="bar" id="marriageBar"></div></div>
+            </div>
+            <button id="retry" class="game-button" type="button">再鑑定する</button>
+        </section>
+
+        <!-- 白い板を画面に重ねてホワイトアウトする -->
+        <div id="whiteScreen"></div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
