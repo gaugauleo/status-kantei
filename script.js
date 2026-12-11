@@ -83,7 +83,7 @@ function assetScore(ratio) {
 
 // 婚姻状況の得点を決める
 function marriageScore(age, marriage) {
-    if (marriage === "married") { return 10; }
+    if (marriage === "married") { return 13; }
     else if (age <= 24) { return 13; }
     else if (age <= 29) { return 11; }
     else if (age <= 34) { return 8; }
@@ -116,7 +116,7 @@ function readNumber(value) {
 
 // 鑑定するボタンを押したときの処理
 // formのsubmitを使うため、Enterでも鑑定できる
-document.getElementById("statusForm").addEventListener("submit", async function(event) {
+document.getElementById("statusForm").addEventListener("submit", async function (event) {
     event.preventDefault(); // ページが再読み込みされるのを防ぐ
     if (judge.disabled) { return; }
 
@@ -217,8 +217,8 @@ document.getElementById("statusForm").addEventListener("submit", async function(
 
         // 平均額に対する倍率を計算して得点を決める
         if (gender.value === "male") {
-             console.log("男性・" + age + "歳");
-            } else {
+            console.log("男性・" + age + "歳");
+        } else {
             console.log("女性・" + age + "歳");
         }
         console.log("平均年収：" + averageIncome + "万円");
@@ -232,8 +232,23 @@ document.getElementById("statusForm").addEventListener("submit", async function(
 
         // 基本配点100点にボーナスを加える
         let total = incomePoint + assetPoint + investmentPoint + educationPoint + marriagePoint;
-        if (income >= 2000) { total = total + 7; }
-        if (assets >= 5000) { total = total + 7; }
+        // 年収による特別ボーナス
+        if (income >= 2000) {
+            total = total + 7;
+        } else if (income >= 1500) {
+            total = total + 5;
+        } else if (income >= 1000) {
+            total = total + 3;
+        }
+
+        // 金融資産による特別ボーナス
+        if (assets >= 4000) {
+            total = total + 7;
+        } else if (assets >= 2500) {
+            total = total + 5;
+        } else if (assets >= 1500) {
+            total = total + 3;
+        }
         if (total > 100) { total = 100; }
         const rank = getRank(total);
 
@@ -261,14 +276,14 @@ function showResult(rank, incomePoint, assetPoint, investmentPoint, educationPoi
     whiteScreen.style.transition = "opacity 1s";
     whiteScreen.style.opacity = "1";
 
-    setTimeout(function() {
+    setTimeout(function () {
         inputPage.hidden = true;
         resultPage.hidden = false;
         // 白い画面から0.3秒で結果を表示する
         whiteScreen.style.transition = "opacity 0.3s";
         whiteScreen.style.opacity = "0";
 
-        setTimeout(function() {
+        setTimeout(function () {
             whiteScreen.style.pointerEvents = "none";
             // 各項目の満点に対する割合。ボーナスはゲージに加えない
             document.getElementById("incomeBar").style.width = incomePoint / 35 * 100 + "%";
@@ -277,7 +292,7 @@ function showResult(rank, incomePoint, assetPoint, investmentPoint, educationPoi
             document.getElementById("educationBar").style.width = educationPoint / 10 * 100 + "%";
             document.getElementById("marriageBar").style.width = marriagePoint / 13 * 100 + "%";
 
-            setTimeout(function() {
+            setTimeout(function () {
                 retry.disabled = false;
             }, 1000);
         }, 300);
@@ -285,13 +300,13 @@ function showResult(rank, incomePoint, assetPoint, investmentPoint, educationPoi
 }
 
 // 再鑑定：入力画面を0.3秒で表示する。フォームは消さないので入力値が残る
-retry.addEventListener("click", function() {
+retry.addEventListener("click", function () {
     resultPage.hidden = true;
     inputPage.hidden = false;
     inputPage.style.transition = "none";
     inputPage.style.opacity = "0";
     // 次の描画で透明度を変えることでフェードを開始する
-    setTimeout(function() {
+    setTimeout(function () {
         inputPage.style.transition = "opacity 0.3s";
         inputPage.style.opacity = "1";
     }, 20);
