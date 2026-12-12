@@ -49,35 +49,35 @@ function assetAgeCode(age) {
     else { return "113"; } // 85歳以上
 }
 
-// 年収の倍率を35点満点で評価する（基準480万円）
+// 年収が平均年収の何倍かによって得点を決める
 function incomeScore(ratio) {
-    if (ratio >= 2000 / 480) { return 35; }
-    else if (ratio >= 1800 / 480) { return 32; }
-    else if (ratio >= 1500 / 480) { return 30; }
-    else if (ratio >= 1200 / 480) { return 28; }
-    else if (ratio >= 1000 / 480) { return 26; }
-    else if (ratio >= 800 / 480) { return 24; }
-    else if (ratio >= 600 / 480) { return 22; }
-    else if (ratio >= 400 / 480) { return 19; }
-    else if (ratio >= 300 / 480) { return 17; }
-    else if (ratio >= 200 / 480) { return 10; }
-    else if (ratio >= 100 / 480) { return 5; }
+    if (ratio >= 4.167) { return 35; }
+    else if (ratio >= 3.75) { return 32; }
+    else if (ratio >= 3.125) { return 30; }
+    else if (ratio >= 2.5) { return 28; }
+    else if (ratio >= 2.083) { return 26; }
+    else if (ratio >= 1.667) { return 24; }
+    else if (ratio >= 1.25) { return 22; }
+    else if (ratio >= 0.833) { return 19; }
+    else if (ratio >= 0.625) { return 17; }
+    else if (ratio >= 0.417) { return 10; }
+    else if (ratio >= 0.208) { return 5; }
     else { return 0; }
 }
 
-// 金融資産の倍率を35点満点で評価する（基準1040万円）
+// 金融資産が平均金融資産の何倍かによって得点を決める
 function assetScore(ratio) {
-    if (ratio >= 5000 / 1040) { return 35; }
-    else if (ratio >= 4000 / 1040) { return 33; }
-    else if (ratio >= 3000 / 1040) { return 30; }
-    else if (ratio >= 2000 / 1040) { return 27; }
-    else if (ratio >= 1500 / 1040) { return 24; }
-    else if (ratio >= 1000 / 1040) { return 22; }
-    else if (ratio >= 700 / 1040) { return 20; }
-    else if (ratio >= 500 / 1040) { return 17; }
-    else if (ratio >= 300 / 1040) { return 14; }
-    else if (ratio >= 200 / 1040) { return 10; }
-    else if (ratio >= 100 / 1040) { return 5; }
+    if (ratio >= 4.808) { return 35; }
+    else if (ratio >= 3.846) { return 33; }
+    else if (ratio >= 2.885) { return 30; }
+    else if (ratio >= 1.923) { return 27; }
+    else if (ratio >= 1.442) { return 24; }
+    else if (ratio >= 0.962) { return 22; }
+    else if (ratio >= 0.673) { return 20; }
+    else if (ratio >= 0.481) { return 17; }
+    else if (ratio >= 0.288) { return 14; }
+    else if (ratio >= 0.192) { return 10; }
+    else if (ratio >= 0.096) { return 5; }
     else { return 0; }
 }
 
@@ -106,7 +106,7 @@ function getRank(total) {
     else { return "g"; }
 }
 
-// APIから返った数字を確認する。欠損値（- や X）は使わない
+// APIから返った数字を確認する。 - や X は使わない
 function readNumber(value) {
     if (value === "" || value === undefined || value === null) {
         return NaN;
@@ -176,7 +176,7 @@ document.getElementById("statusForm").addEventListener("submit", async function 
         "&cdCat04=21&cdCat05=" + assetAgeCode(age) +
         "&cdArea=00000&cdTime=2024000000";
 
-    // 通信中は連打を防ぐ。失敗時は画面にエラーを出さず再試行可能にする
+    // 通信中は連打を防ぐ。失敗時はエラー表示せず再試行可能にする
     judge.disabled = true;
     let success = false;
     try {
@@ -186,7 +186,7 @@ document.getElementById("statusForm").addEventListener("submit", async function 
 
         if (incomeData.RESULT.STATUS !== 0) { return; }
 
-        // 給与と賞与の2件を、表章事項コードで見分ける
+        // 給与と賞与の2件を、表章事項コード（何の数値を取得するかを決めるコード）で見分ける
         const incomeValues = incomeData.STATISTICAL_DATA.DATA_INF.VALUE;
         let monthlyPay = NaN;
         let annualBonus = NaN;
@@ -198,7 +198,7 @@ document.getElementById("statusForm").addEventListener("submit", async function 
             }
         }
 
-        // 月給×12＋年間賞与。千円から万円へ変換する
+        // 年収がそのまま出せなかったので（月給×12＋年間賞与）。千円から万円へ変換する
         const averageIncome = (monthlyPay * 12 + annualBonus) / 10;
 
         const assetResponse = await fetch(assetUrl);
@@ -232,6 +232,7 @@ document.getElementById("statusForm").addEventListener("submit", async function 
 
         // 基本配点100点にボーナスを加える
         let total = incomePoint + assetPoint + investmentPoint + educationPoint + marriagePoint;
+        
         // 年収による特別ボーナス
         if (income >= 2000) {
             total = total + 7;
@@ -264,7 +265,7 @@ document.getElementById("statusForm").addEventListener("submit", async function 
     }
 });
 
-// 得点を表示せず、ゲージの長さだけを変える
+// 得点は表示せず、ゲージの長さだけを変える
 function showResult(rank, incomePoint, assetPoint, investmentPoint, educationPoint, marriagePoint) {
     judge.disabled = true;
     retry.disabled = true;

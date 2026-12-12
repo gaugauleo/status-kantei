@@ -36,7 +36,7 @@ body {
     display: none !important;
 }
 
-/* 背景画像の項目枠に合わせて入力欄を配置する */
+/* 入力ページに入力項目名と入力欄を配置する */
 .form-row {
     position: absolute;
     left: 39.6%;
@@ -109,7 +109,7 @@ input[type="radio"] {
     font-weight: bold;
 }
 
-/* 金の縁と青のグラデーションでボタンを作る */
+/* 「鑑定する」「再鑑定する」ボタンを作る */
 .game-button {
     position: absolute;
     width: 32%;
@@ -144,7 +144,7 @@ input[type="radio"] {
     top: 81%;
 }
 
-/* 結果画像の横線の間に項目名とゲージを置く */
+/* 結果ページの横線の間に項目名とゲージを置く */
 .result-row {
     position: absolute;
     left: 44.5%;
@@ -181,7 +181,9 @@ input[type="radio"] {
     height: 100%;
     background: linear-gradient(#f1b0ff, #a32ae8 42%, #6410a9 78%, #c66bff);
     box-shadow: 0 0 .6cqw #c44eff;
-    transition: width 1s ease-out;
+    transition: width 1s ease-out; 
+    /* 横幅を変化させる - １秒かけて - 最初は早く最後はゆっくりに  */
+    /* jsでゲージが伸びる長さの指定をする */
 }
 
 /* 白い板は普段は透明。JSで透明度を変える */
